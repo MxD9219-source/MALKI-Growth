@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://DEIN-NAME.github.io/DEIN-REPO/sitemap.xml
