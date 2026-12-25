@@ -80,3 +80,9 @@ footer{border-top:1px solid var(--ln);padding:60px 0 100px;background:var(--navy
 .band{text-align:center;padding:90px 0;background:linear-gradient(120deg,var(--navy2),var(--navy3))}.band h2{margin-bottom:26px}
 .card a.more{display:inline-block;margin-top:16px;color:var(--gold2);font-size:.9rem}.card a.more:hover{letter-spacing:.06em}
 @media(max-width:900px){.hg{grid-template-columns:1fr}.hl{order:-1;width:min(300px,70%)}.logo img{height:36px}}
+
+/* WhatsApp-Button (alle Seiten, per main.js eingefügt) */
+.wa{position:fixed;right:22px;bottom:146px;z-index:85;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:linear-gradient(120deg,var(--navy2),var(--navy3));border:1px solid var(--gold);color:var(--gold2);font-size:.88rem;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:.3s}
+.wa:hover{transform:translateY(-2px);color:#fff}
+.wa:focus-visible,#top:focus-visible,.burger:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:900px){.wa{bottom:150px;right:16px;padding:11px 15px}}

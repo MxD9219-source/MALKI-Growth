@@ -3,7 +3,7 @@ const S=window.MG_SERVICES||[];
 $$("#yr").forEach(e=>e.textContent=new Date().getFullYear());
 const cur=location.pathname.split("/").pop()||"index.html";$$("#lk a").forEach(a=>{if(a.getAttribute("href")===cur)a.classList.add("a")});
 addEventListener("load",()=>setTimeout(()=>$("#load")&&$("#load").classList.add("h"),sessionStorage.mg?250:1400));try{sessionStorage.mg=1}catch(e){}
-$("#bg").onclick=()=>$("#lk").classList.toggle("o");
+const bg=$("#bg"),lk=$("#lk");const setMenu=o=>{lk.classList.toggle("o",o);bg.setAttribute("aria-expanded",o);bg.setAttribute("aria-label",o?"Menü schließen":"Menü öffnen")};bg.onclick=()=>setMenu(!lk.classList.contains("o"));lk.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 addEventListener("scroll",()=>{const h=document.documentElement,y=scrollY;$("#bar").style.width=y/(h.scrollHeight-innerHeight)*100+"%";$("#hd").classList.toggle("s",y>40);$("#top").classList.toggle("v",y>700)},{passive:true});
 $("#top").onclick=()=>scrollTo({top:0});
 addEventListener("pointermove",e=>{$("#glow").style.left=e.clientX+"px";$("#glow").style.top=e.clientY+"px"});
@@ -28,3 +28,6 @@ $("#cpb").onclick=async()=>{try{await navigator.clipboard.writeText(txt());$("#m
 fm.onsubmit=async e=>{e.preventDefault();if(!fm.checkValidity()){$("#msg").textContent="Bitte alle Pflichtfelder ausfüllen und der Datenverarbeitung zustimmen.";return}
 if(fm._honey.value)return;$("#msg").textContent="Wird gesendet …";
 try{const r=await fetch(fm.action.replace("formsubmit.co/","formsubmit.co/ajax/"),{method:"POST",headers:{Accept:"application/json"},body:new FormData(fm)});if(!r.ok)throw 0;fm.reset();$("#msg").textContent="Vielen Dank! Ihre Anfrage ist eingegangen, wir melden uns bald."}catch(x){$("#msg").textContent="Senden fehlgeschlagen – bitte nutzen Sie E-Mail-App, Kopieren oder rufen Sie uns an."}}}
+
+// WhatsApp-Button mit bestätigter Nummer, auf allen Seiten
+const wa=document.createElement("a");wa.className="wa";wa.href="https://wa.me/491637860292?text="+encodeURIComponent("Guten Tag, ich interessiere mich für eine kostenlose Erstberatung bei MALKI Growth.");wa.target="_blank";wa.rel="noopener";wa.setAttribute("aria-label","MALKI Growth per WhatsApp kontaktieren: +49 163 7860292");wa.textContent="WhatsApp";document.body.appendChild(wa);
